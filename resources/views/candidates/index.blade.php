@@ -10,6 +10,7 @@
             <th>Position</th>
             <th>Party</th>
             @if (auth()->user()->role === 'admin') <th>Actions</th> @endif
+            @if (auth()->user()->role === 'voter') <th>Vote</th> @endif
         </tr>
     </thead>
     <tbody>
@@ -26,6 +27,19 @@
                     @csrf @method('DELETE')
                     <button class="btn btn-sm btn-danger">Delete</button>
                 </form>
+            </td>
+            @endif
+            @if (auth()->user()->role === 'voter')
+            <td>
+                @php $voted = $myVotes[$c->position] ?? null; @endphp
+                @if ($voted == $c->id)
+                <span class="badge bg-success">Your vote</span>
+                @elseif (!$voted)
+                <form method="POST" action="/candidates/{{ $c->id }}/vote" onsubmit="return confirm('Submit your vote? You cannot change it.')">
+                    @csrf
+                    <button class="btn btn-sm btn-success">Vote</button>
+                </form>
+                @endif
             </td>
             @endif
         </tr>

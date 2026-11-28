@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Candidate extends Model
 {
     protected $fillable = ['name', 'position', 'party'];
+
+    public function votes()
+    {
+        return $this->hasMany(Vote::class);
+    }
 }

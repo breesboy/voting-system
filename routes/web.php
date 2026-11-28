@@ -5,6 +5,7 @@ use App\Http\Controllers\CandidateController;
 use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VoterController;
+use App\Http\Controllers\VoteController;
 
 Route::redirect('/', '/candidates');
 
@@ -19,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/password', [AuthController::class, 'showPassword']);
     Route::post('/password', [AuthController::class, 'changePassword']);
+    Route::post('/candidates/{candidate}/vote', [VoteController::class, 'store']);
+    Route::get('/results', [VoteController::class, 'results']);
 
     Route::get('/candidates', [CandidateController::class, 'index']);
 
