@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Candidate;
+use Illuminate\Http\Request;
+
+class CandidateController extends Controller
+{
+    private function rules()
+    {
+        return ['name' => 'required|max:100', 'position' => 'required|max:100', 'party' => 'required|max:100'];
+    }
+
+    public function index()
+    {
+        $candidates = Candidate::oldest()->paginate(5);
+
+        return view('candidates.index', compact('candidates'));
+    }
+
+    public function create()
+    {
+        return view('candidates.form');
+    }
+
+    public function store(Request $request)
+    {
+        Candidate::create($request->validate($this->rules()));
+
+        return redirect('/candidates')->with('ok', 'Candidate added');
+    }
+
+    public function edit(Candidate $candidate)
+    {
+        return view('candidates.form', compact('candidate'));
+    }
+
+    public function update(Request $request, Candidate $candidate)
+    {
+        $candidate->update($request->validate($this->rules()));
+
+        return redirect('/candidates')->with('ok', 'Candidate updated');
+    }
+
+    public function destroy(Candidate $candidate)
+    {
+        $candidate->delete();
+
+        return back()->with('ok', 'Candidate deleted');
+    }
+}
