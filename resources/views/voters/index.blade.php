@@ -17,12 +17,18 @@
             <td>{{ $voters->firstItem() + $loop->index }}</td>
             <td>{{ $v->name }}</td>
             <td>{{ $v->email }}</td>
-            <td class="d-flex gap-2">
-                <a class="btn btn-sm btn-warning" href="/voters/{{ $v->id }}/edit">Edit</a>
-                <form method="POST" action="/voters/{{ $v->id }}" onsubmit="return confirm('Delete this voter?')">
-                    @csrf @method('DELETE')
-                    <button class="btn btn-sm btn-danger">Delete</button>
-                </form>
+            <td>
+                @if ($status === 'open')
+                <span class="badge bg-secondary">Locked</span>
+                @else
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-warning" href="/voters/{{ $v->id }}/edit">Edit</a>
+                    <form method="POST" action="/voters/{{ $v->id }}" onsubmit="return confirm('Delete this voter?')">
+                        @csrf @method('DELETE')
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+                @endif
             </td>
         </tr>
         @empty

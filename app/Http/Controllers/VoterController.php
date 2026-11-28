@@ -3,17 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Election;
 use Illuminate\Http\Request;
+
 
 class VoterController extends Controller
 {
     public function index()
     {
         $voters = User::where('role', 'voter')->oldest()->paginate(5);
+        $status = Election::current()->status;
 
-        return view('voters.index', compact('voters'));
+        return view('voters.index', compact('voters', 'status'));
     }
-
     public function edit(User $voter)
     {
         abort_unless($voter->role === 'voter', 404);

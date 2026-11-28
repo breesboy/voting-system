@@ -15,7 +15,7 @@
             <button class="btn btn-sm btn-danger">End Voting</button>
         </form>
         @else
-        <form method="POST" action="/election/reset" onsubmit="return confirm('This deletes all votes. Continue?')">@csrf
+        <form method="POST" action="/election/reset" onsubmit="return confirm('Start a new election? The old results are kept.')">@csrf
             <button class="btn btn-sm btn-primary">Start New Election</button>
         </form>
         @endif
@@ -42,7 +42,9 @@
             <td>{{ $c->party }}</td>
             @if (auth()->user()->role === 'admin')
             <td>
-                @if ($status === 'setup')
+                @if ($status === 'open')
+                <span class="badge bg-secondary">Locked</span>
+                @else
                 <div class="d-flex gap-2">
                     <a class="btn btn-sm btn-warning" href="/candidates/{{ $c->id }}/edit">Edit</a>
                     <form method="POST" action="/candidates/{{ $c->id }}" onsubmit="return confirm('Delete this candidate?')">
@@ -50,11 +52,10 @@
                         <button class="btn btn-sm btn-danger">Delete</button>
                     </form>
                 </div>
-                @else
-                <span class="badge bg-secondary">Locked</span>
                 @endif
             </td>
-            @endif @if (auth()->user()->role === 'voter')
+            @endif
+            @if (auth()->user()->role === 'voter')
             <td>
                 @php $voted = $myVotes[$c->position] ?? null; @endphp
                 @if ($voted == $c->id)

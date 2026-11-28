@@ -10,8 +10,8 @@ class VotingLock
 {
     public function handle(Request $request, Closure $next)
     {
-        if (Election::current()->status !== 'setup') {
-            return redirect('/candidates')->withErrors(['lock' => 'Candidates can only be changed before voting starts.']);
+        if (Election::current()->status === 'open') {
+            return back()->withErrors(['lock' => 'Changes are locked while voting is open.']);
         }
 
         return $next($request);

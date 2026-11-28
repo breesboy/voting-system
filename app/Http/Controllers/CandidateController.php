@@ -17,9 +17,12 @@ class CandidateController extends Controller
 
     public function index()
     {
+        $election = Election::current();
         $candidates = Candidate::oldest()->paginate(5);
-        $myVotes = Vote::where('user_id', Auth::id())->pluck('candidate_id', 'position');
-        $status = Election::current()->status;
+        $myVotes = Vote::where('election_id', $election->id)
+            ->where('user_id', Auth::id())
+            ->pluck('candidate_id', 'position');
+        $status = $election->status;
 
         return view('candidates.index', compact('candidates', 'myVotes', 'status'));
     }

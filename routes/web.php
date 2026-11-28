@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/election/end', [ElectionController::class, 'end']);
         Route::post('/election/reset', [ElectionController::class, 'reset']);
         Route::resource('candidates', CandidateController::class)->except(['index', 'show'])->middleware(VotingLock::class);
-        Route::resource('voters', VoterController::class)->only(['index', 'edit', 'update', 'destroy']);
+        Route::get('/voters', [VoterController::class, 'index']);
+        Route::resource('voters', VoterController::class)->only(['edit', 'update', 'destroy'])->middleware(VotingLock::class);
     });
 });
