@@ -16,6 +16,7 @@
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-sm btn-outline-light" href="/candidates">Candidates</a>
                 <a class="btn btn-sm btn-outline-light" href="/results">Results</a>
+                <a class="btn btn-sm btn-outline-light" href="/elections">Past Elections</a>
                 @if (auth()->user()->role === 'admin')
                 <a class="btn btn-sm btn-outline-light" href="/candidates/create">Add Candidate</a>
                 <a class="btn btn-sm btn-outline-light" href="/voters">Voters</a>

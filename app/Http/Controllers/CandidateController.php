@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Candidate;
 use Illuminate\Http\Request;
 use App\Models\Vote;
+use App\Models\Election;
 use Illuminate\Support\Facades\Auth;
 
 class CandidateController extends Controller
@@ -18,8 +19,9 @@ class CandidateController extends Controller
     {
         $candidates = Candidate::oldest()->paginate(5);
         $myVotes = Vote::where('user_id', Auth::id())->pluck('candidate_id', 'position');
+        $status = Election::current()->status;
 
-        return view('candidates.index', compact('candidates', 'myVotes'));
+        return view('candidates.index', compact('candidates', 'myVotes', 'status'));
     }
     public function create()
     {
