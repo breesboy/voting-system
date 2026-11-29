@@ -1,16 +1,15 @@
-ONLINE VOTING SYSTEM (Laravel)
-Module: ITLAW701 - Advanced Web Technologies
-Student: YOUR NAME - REG NUMBER
+<p>ONLINE VOTING SYSTEM (Laravel)</p>
 
 LIVE LINK
 https://voting-system-1-xaey.onrender.com/
 
 Note: the site sleeps when idle, so the first load can take about a minute.
 
-LOGIN DETAILS
-Admin: admin@vote.com / Admin@123
-Voter: voter@vote.com / Voter@123
-New voters can register at /register.
+LOGIN DETAILS:
+
+- Admin: admin@vote.com / Admin@123
+- Voter: voter@vote.com / Voter@123
+- New voters can register at /register.
 
 ADMIN FEATURES
 
@@ -41,4 +40,5 @@ SECURITY
 - One vote per voter per position, enforced in the database
 
 TECHNOLOGY
-Laravel, PHP, PostgreSQL on Render, Bootstrap
+
+- Laravel, PHP, Bootstrap
