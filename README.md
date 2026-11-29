@@ -4,8 +4,6 @@ LIVE LINK
 
 - https://voting-system-1-xaey.onrender.com/
 
-Note: the site sleeps when idle, so the first load can take about a minute.
-
 LOGIN DETAILS:
 
 - Admin: admin@vote.com / Admin@123
